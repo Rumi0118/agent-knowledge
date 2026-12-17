@@ -311,7 +311,7 @@ $OutputEncoding = [System.Text.Encoding]::UTF8
 ```
 這樣不管從哪個殼呼叫（PowerShell 工具、Bash 工具、CMD），主控台輸出的 CJK 內容都用 UTF-8 位元組序列，跟 Bash/Git Bash 終端機的預期一致。
 
-**適用範圍**：任何 crystallized script 只要主控台輸出（`Write-Output`/`Write-Host`）含 CJK 內容、且可能被 Bash 工具呼叫，就該加這兩行。這是 PowerShell 5.1 console 編碼機制的通病，不是特定 script 的獨有問題——目前只在 `todo-manager.ps1` 套用過（該 script 已於 2026-07-24 刪除，改用 `todo-management` SKILL），其餘既有 script（`skill-manager.ps1`／`workflow-backup-git.ps1`）若之後也在 Bash 呼叫路徑上遇到同樣症狀，直接比照套用即可，不需重新排查根因。
+**適用範圍**：任何 crystallized script 只要主控台輸出（`Write-Output`/`Write-Host`）含 CJK 內容、且可能被 Bash 工具呼叫，就該加這兩行。這是 PowerShell 5.1 console 編碼機制的通病，不是特定 script 的獨有問題——目前只在 `todo-manager.ps1` 套用過（該 script 已於 2026-07-24 刪除，該功能已退役），其餘既有 script（`skill-manager.ps1`／`workflow-backup-git.ps1`）若之後也在 Bash 呼叫路徑上遇到同樣症狀，直接比照套用即可，不需重新排查根因。
 
 ## 結構化模板
 

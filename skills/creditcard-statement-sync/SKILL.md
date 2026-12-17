@@ -124,7 +124,6 @@ metadata:
 - PDF 帳單資料夾：`<CREDITCARD-DIR>\`（使用者自行把每月各銀行 PDF 放入）
 - 密碼：Windows 本機 DPAPI 加密檔 `<WORK-SCRIPT>\creditcard-statement-sync\bank-passwords.enc.json`（銀行名稱 → 加密字串，不含明碼），由獨立腳本 `set-bank-password.ps1` 建立/更新（見下方「密碼設定」）
 - OAuth：`client_secret.json`/`token.json`（scope=`https://www.googleapis.com/auth/spreadsheets`）
-- 參考模式：`[[todo-google-tasks-sync]]`（OAuth token 樣板來源）
 - **Poppler 版本務必用 `v24.08.0-0`**（下載自 https://github.com/oschwartz10612/poppler-windows/releases/download/v24.08.0-0/Release-24.08.0-0.zip ，解壓縮 `Library\bin\` 底下全部檔案到 `bin\poppler\`）。**不要用最新版**：實測 `v26.02.0-0` 對這批真實信用卡帳單 PDF，只要密碼錯誤（甚至 `pdfinfo.exe` 連密碼都還沒驗證）就會直接 access violation 崩潰（exit code -1073741819），不會印出任何「Incorrect password」訊息；`v24.08.0-0` 則行為正常（exit code 1 + 清楚的錯誤訊息）。之後若要升級 Poppler 版本，先用同樣的「故意給錯密碼」測試法（見下方「已知地雷」）確認沒有回歸，再實際套用。解壓縮出來的 `pdffonts.exe`/`pdftoppm.exe` 也要跟 `pdftotext.exe` 放在同一個 `bin\poppler\` 資料夾（同一個 zip 就有，不用另外下載），OCR 備援會用到這兩支。
 - OCR 備援：Windows 內建「繁體中文(台灣)」OCR 語言套件（`Windows.Media.Ocr`），免安裝，見下方「OCR 自動備援」說明。
 - 網銀讀取流程依賴 Claude in Chrome（`tabs_create_mcp`/`navigate`/`computer`），使用者需自行登入目標銀行網銀
@@ -228,7 +227,7 @@ Claude 全程不直接呼叫 Google API，也不直接呼叫 `pdftotext.exe`，�
 1. Google Cloud Console → `todo-claude-sync` 專案 → 額外啟用 **Google Sheets API**（不影響現有 Tasks API）
 2. OAuth consent screen 的 scope 加入 `https://www.googleapis.com/auth/spreadsheets`
 3. 複製一份 `client_secret.json` 到 `<WORK-SCRIPT>\creditcard-statement-sync\`
-4. 執行 `creditcard-sync.ps1 -Action oauth-init` 觸發瀏覽器登入授權，產出本專案**獨立**的 `token.json`（不覆蓋、不共用 `todo-google-tasks-sync` 的 token）
+4. 執行 `creditcard-sync.ps1 -Action oauth-init` 觸發瀏覽器登入授權，產出本專案**獨立**的 `token.json`（不覆蓋、不共用其他 skill 的 token）
 
 ### token 失效時由 Claude 自己重新授權（2026-10-01 起的標準做法，不要叫使用者開終端機、找網址、貼網址）
 
@@ -267,7 +266,7 @@ Windows 上一律用 **Bash 工具**呼叫（命中 auto-allow 規則），不�
 ## 已知地雷（實測踩過，v1.2.0）
 
 1. **Poppler `v26.02.0-0` 對這批真實 PDF 密碼錯誤時會直接崩潰**，見上方「依賴」章節的版本 pin 說明。測試法：`& pdfinfo.exe -upw "隨便亂打的密碼" <任一張帳單.pdf>`，正常應該是 exit code 1 + `Incorrect password` 訊息；若整個程式 access violation（exit code `-1073741819`）就是踩到這個版本回歸。
-2. **`Invoke-RestMethod` 讀單列範圍（如 `F1:AA1`）時，PowerShell 5.1 會把只有 1 個外層元素的陣列自動攤平**：`$resp.values`（1列22欄）若用 `return $resp.values` 直接回傳，呼叫端拿到的其實是「那一列」本身而不是「一個裝著那一列的陣列」，導致後續 `$header[0][$i]` 變成對字串逐字元索引（拿到 `System.Char` 而非欄位字串），寫進 Hashtable 當 key 時 `ConvertTo-Json` 會丟 `NonStringKeyInDictionary` 例外。**修法**：`Get-SheetValues` 用 `return ,@($resp.values)`（逗號運算子強制當成單一物件回傳），跟 `todo-google-tasks-sync/sync.ps1` 的 `Normalize-Array`/`return ,$arr` 是同一類陷阱、同一套修法。
+2. **`Invoke-RestMethod` 讀單列範圍（如 `F1:AA1`）時，PowerShell 5.1 會把只有 1 個外層元素的陣列自動攤平**：`$resp.values`（1列22欄）若用 `return $resp.values` 直接回傳，呼叫端拿到的其實是「那一列」本身而不是「一個裝著那一列的陣列」，導致後續 `$header[0][$i]` 變成對字串逐字元索引（拿到 `System.Char` 而非欄位字串），寫進 Hashtable 當 key 時 `ConvertTo-Json` 會丟 `NonStringKeyInDictionary` 例外。**修法**：`Get-SheetValues` 用 `return ,@($resp.values)`（逗號運算子強制當成單一物件回傳），跟已退役的同步腳本的 `Normalize-Array`/`return ,$arr` 是同一類陷阱、同一套修法。
 3. **欄位字母換算不能用 `[char](70+$i)` 這種單字母公式**：超過 Z 欄（第26欄）之後（例如這份試算表玉山信用卡在 AA 欄）會產生 `[`、`\` 這類非法字元，不是合法欄位代號。**修法**：用正確的 base-26 進位轉換（見 `creditcard-sync.ps1` 的 `Get-ColumnLetter` function），F 欄要換算成「從 A 欄算起的 0-index 是 5」再丟進去，不要直接拿 ASCII 碼位移量湊。
 4. **`ProcessStartInfo.ArgumentList` 在這台機器的 PowerShell 5.1 下是 `Null`**（該屬性要新版 .NET Framework/.NET Core 才有），直接 `.Add(...)` 會丟 `InvokeMethodOnNull`。**修法**：統一改用 `Invoke-ExternalProcess` 這個共用 helper，組傳統的 `Arguments` 字串（自行加雙引號跳脫），相容性較好。**開發這個 helper 時又踩到第二個坑**：把參數命名為 `[string[]]$Args`，跟 PowerShell 的自動變數 `$args` 撞名，導致外部程式收到空參數（`pdftotext` 印出 usage 說明而非真的執行），**改名 `$ArgList` 才正常**。任何自訂 function 的參數名稱要避開 `Args`/`Input`/`Error` 這類 PowerShell 保留的自動變數名稱。
 5. **Google Sheets `values:batchUpdate` 的每個 `data[i].values` 必須是二維陣列**（`[["值"]]`，代表「一列一欄」的儲存格範圍），不能是一維陣列（`["值"]`），否則 API 回 400 `Invalid value ... type.googleapis.com/google.protobuf.ListValue`。**根因**：PowerShell 的 `@()` 對「已經是陣列」的東西是 idempotent（不會再加深一層巢狀），所以 `@(@($x))`（$x 是純量）實際只會產生一維陣列 `[$x]`，不是預期的二維 `[[$x]]`。**修法**：用逗號運算子 `,@($x)` 才會真的多包一層，變成 `[[$x]]`。這是本專案第 4、5 次踩到「PowerShell 陣列自動攤平/不自動加深」這一整類陷阱（前三次見上面第 2 點），本質都是同一條規則：**PowerShell 的 `@()` 只在「原本不是陣列」時才會包一層，對「原本已經是陣列」的東西不會再加深，只有逗號運算子 `,` 才會強制多包一層**——之後任何要組 Sheets API 的 `values` 欄位、或任何需要精確控制陣列巢狀層數的地方，都要留意這條規則，寫完先用 `ConvertTo-Json -Compress` 印出來肉眼核對層數對不對，不要憑直覺假設 `@(@(x))` 一定是兩層。
