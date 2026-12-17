@@ -2,7 +2,7 @@
 name: delegation-enhance
 description: '派工與工作流程的檢討層：完成一段工作後（或使用者明確要求時），對這次的執行做一次 audit——找出重複派工、cost mismatch、可自動化的動作、值得沉澱的知識、既有資產可以改善的地方、以及結果與預期的落差。只做「問題 → 原因 → 建議怎麼改」三段輸出，不動手改。實作動作交棒給 delegation-maintenance。僅在使用者明確要求開啟（例如說「檢討這次派工」「delegation review」「跑 enhance」「有沒有可以改善的」）時載入，不自動觸發。'
 license: MIT
-version: v1.0.0
+version: v1.0.1
 metadata:
   hermes:
     tags:
@@ -153,7 +153,10 @@ Full entries live in `KNOWLEDGE.md`.
 
 This asset is outcome-driven. Route guidance is not defined here.
 
-1. Skim the KNOWLEDGE INDEX above; open `KNOWLEDGE.md` for any item that matches the current task.
-2. Use the capabilities listed in this SKILL to reach the outcome.
-3. If a new error or caveat surfaces that future runs should avoid, append it to `KNOWLEDGE.md` and update the INDEX.
-4. **Completion criteria are not defined here.** See `CONTRACT.md` at the repo root for the three completion rules. This SKILL's former `PURPOSE.md` / `CHECKLIST.md` acceptance criteria were removed in P3 and are preserved verbatim in `skills/_registry/extracted-obligations.md`.
+1. Read `README.md` — understand the intended outcome.
+2. Check the personal LLM wiki for any prior caveat matching the current task.
+3. Use the capabilities listed in this SKILL to reach the outcome.
+4. Self-review against `README.md`'s goal-form bullets before declaring done.
+5. If a new error or caveat surfaces that future runs should avoid, record it via `/wiki-save` to the personal LLM wiki instead of an asset-local file.
+6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+7. Deliver only when the goal bullets are satisfied.

@@ -1,6 +1,18 @@
 ---
 name: finance-verify-twse-data
 description: 查證台股股價、月營收、季度財報數字時使用。透過證交所 TWSE OpenAPI 下載並比對真實數字，避免引用未經查證的網路資訊；同時包含在這台 Windows 機器上下載/解析 JSON 的正確流程（避開 WebFetch 摘要漏資料、python stub 失敗等已知地雷）。
+version: v1.0.0
+---
+
+## Loading
+
+When this asset is loaded, before doing any work:
+
+1. Read `README.md` to confirm what "done" looks like.
+2. If the current task conflicts with README, stop and clarify with the user before proceeding.
+
+This block runs at load time — it is the self-check that binds every session to README before any action is taken.
+
 ---
 
 ## 適用範圍/觸發條件
@@ -109,3 +121,15 @@ Get-Content "<scratchpad路徑>\xxx.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 **延伸分析**：除了直接持股外，也要主動納入同產業相關個股的狀況一併判斷（世紀鋼 9958、世紀風電 2072），以及其他認為需要考量的因素，這部分可以自由發揮、拉高分析層級。
 
 **0050 的特別規則**：沒有成本價，回答時只提供淨值/股價/配息等客觀近況，不計算損益、不做買賣建議。
+
+## Completion
+
+This asset is outcome-driven. Route guidance is not defined here.
+
+1. Read `README.md` — understand the intended outcome.
+2. Check the personal LLM wiki for any prior caveat matching the current task.
+3. Use the capabilities listed in this SKILL to reach the outcome.
+4. Self-review against `README.md`'s goal-form bullets before declaring done.
+5. If a new error or caveat surfaces that future runs should avoid, record it via `/wiki-save` to the personal LLM wiki instead of an asset-local file.
+6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+7. Deliver only when the goal bullets are satisfied.

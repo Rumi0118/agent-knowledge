@@ -1,7 +1,7 @@
 ---
 name: game-sikulix-gf2
 description: GF2.py（少女前線2追放 SikuliX 腳本）的函式層級 CODE INDEX 與專屬踩雷 KNOWLEDGE INDEX；改動或查找 GF2.py 某功能時先載入，不必重新爬梳整份腳本。
-version: v0.1.0
+version: v0.1.1
 ---
 
 # game-sikulix-gf2
@@ -79,6 +79,12 @@ Function-level index of `GF2.py` (source: `[[reference-asset-storage-path-game-s
 
 ## Completion
 
-1. If a new error or caveat surfaced while working on `GF2.py`, append it to `KNOWLEDGE.md` and update the `## KNOWLEDGE INDEX` above.
-2. If a function was added, removed, renamed, or moved in `GF2.py`, regenerate the affected rows in `## CODE INDEX`.
-3. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+This asset is outcome-driven. Route guidance is not defined here.
+
+1. Read `README.md` — understand the intended outcome.
+2. Check the personal LLM wiki for any prior caveat matching the current task.
+3. Use the capabilities listed in this SKILL to reach the outcome.
+4. Self-review against `README.md`'s goal-form bullets before declaring done.
+5. If a new error or caveat surfaces that future runs should avoid, record it via `/wiki-save` to the personal LLM wiki instead of an asset-local file.
+6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+7. Deliver only when the goal bullets are satisfied.

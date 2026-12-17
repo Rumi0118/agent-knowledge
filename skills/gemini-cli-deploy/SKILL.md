@@ -1,7 +1,7 @@
 ---
 name: gemini-cli-deploy
 description: Deployment reference for @google/gemini-cli — workspace boundary mechanics, tool capabilities, quota limits, and WorkDir usage. Load when configuring, troubleshooting, or evaluating what the Gemini CLI can do on this machine.
-version: v1.0.1
+version: v1.0.2
 ---
 
 # gemini-cli-deploy
@@ -131,7 +131,10 @@ Values observed 2026-08-09 with `gemini-3.5-flash`; Google may change them witho
 
 This asset is outcome-driven. Route guidance is not defined here.
 
-1. Skim the KNOWLEDGE INDEX above; open `KNOWLEDGE.md` for any item that matches the current task.
-2. Use the capabilities listed in this SKILL to reach the outcome.
-3. If a new error or caveat surfaces that future runs should avoid, append it to `KNOWLEDGE.md` and update the INDEX.
-4. **Completion criteria are not defined here.** See `CONTRACT.md` at the repo root for the three completion rules. This SKILL's former `PURPOSE.md` / `CHECKLIST.md` acceptance criteria were removed in P3 and are preserved verbatim in `skills/_registry/extracted-obligations.md`.
+1. Read `README.md` — understand the intended outcome.
+2. Check the personal LLM wiki for any prior caveat matching the current task.
+3. Use the capabilities listed in this SKILL to reach the outcome.
+4. Self-review against `README.md`'s goal-form bullets before declaring done.
+5. If a new error or caveat surfaces that future runs should avoid, record it via `/wiki-save` to the personal LLM wiki instead of an asset-local file.
+6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+7. Deliver only when the goal bullets are satisfied.

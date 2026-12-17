@@ -1,6 +1,18 @@
 ---
 name: meta-crystallize-workflow
 description: 把重複性工作流程「固化」成互動式 script 的方法論——分辨哪些動作該寫死交給 script、哪些留給 Claude 判斷；設計 script-Claude 互動介面；避開自動化的常見陷阱。當一個流程反覆做、每次都跳一堆 allow dialog、或 Claude 的自由發揮造成 domain drift 時使用。
+version: v1.0.0
+---
+
+## Loading
+
+When this asset is loaded, before doing any work:
+
+1. Read `README.md` to confirm what "done" looks like.
+2. If the current task conflicts with README, stop and clarify with the user before proceeding.
+
+This block runs at load time — it is the self-check that binds every session to README before any action is taken.
+
 ---
 
 # meta-crystallize-workflow
@@ -386,3 +398,15 @@ switch ($Action) {
 **索引**：另有一份目錄層級的索引 `work-script/README.md`（本機根目錄 + workflow-backup 副本同步內容），列出上述每一項的一行用途說明並連到各自 README。
 
 新應用套用此方法論時記得：(1) 回頭補 § 常見陷阱（用實際踩到的坑迭代方法論）；(2) 同步 script 副本到 `workflow-backup/work-script/scripts|hooks/<name>/`（見陷阱 5）；(3) 補這個應用清單表格 + `work-script/README.md` 兩處索引，不要漏收。
+
+## Completion
+
+This asset is outcome-driven. Route guidance is not defined here.
+
+1. Read `README.md` — understand the intended outcome.
+2. Check the personal LLM wiki for any prior caveat matching the current task.
+3. Use the capabilities listed in this SKILL to reach the outcome.
+4. Self-review against `README.md`'s goal-form bullets before declaring done.
+5. If a new error or caveat surfaces that future runs should avoid, record it via `/wiki-save` to the personal LLM wiki instead of an asset-local file.
+6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+7. Deliver only when the goal bullets are satisfied.

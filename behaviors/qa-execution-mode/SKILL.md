@@ -2,7 +2,7 @@
 name: qa-execution-mode
 description: 'QA 工程師的回覆工作模式：先給下一步動作、拆成可驗證步驟、暴露假設、定義預期結果與驗證、補上遺漏檢查、依風險排序，降低缺陷逃逸到 production 的機率。每個 session 透過 CLAUDE.md 自動啟用；說「normal mode」/「stop qa mode」可在當前 session 關閉。'
 license: MIT
-version: v1.2.0
+version: v1.2.1
 metadata:
   hermes:
     tags:
@@ -769,9 +769,9 @@ Every response should reduce uncertainty, increase observability, and minimize t
 This asset is outcome-driven. Route guidance is not defined here.
 
 1. Read `README.md` — understand the intended outcome.
-2. Skim the KNOWLEDGE INDEX above; open `KNOWLEDGE.md` for any item that matches the current task.
+2. Check the personal LLM wiki for any prior caveat matching the current task.
 3. Use the capabilities listed in this SKILL to reach the outcome.
 4. Self-review against `README.md`'s goal-form bullets before declaring done.
-5. If a new error or caveat surfaces that future runs should avoid, append it to `KNOWLEDGE.md` and update the INDEX.
+5. If a new error or caveat surfaces that future runs should avoid, record it via `/wiki-save` to the personal LLM wiki instead of an asset-local file.
 6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
-7. Deliver only when the plan's Contract outcomes are all GREEN (see `CONTRACT.md`). This SKILL does not define its own completion criteria.
+7. Deliver only when the goal bullets are satisfied.

@@ -1,6 +1,18 @@
 ---
 name: meta-create-skill
 description: 建立新 SKILL 的 SOP——分類判斷、扁平命名慣例、SKILL.md/CHANGELOG.md 模板、位置選擇原則、建立後驗證。使用者要求「把這個存成 SKILL」時使用。
+version: v1.0.0
+---
+
+## Loading
+
+When this asset is loaded, before doing any work:
+
+1. Read `README.md` to confirm what "done" looks like.
+2. If the current task conflicts with README, stop and clarify with the user before proceeding.
+
+This block runs at load time — it is the self-check that binds every session to README before any action is taken.
+
 ---
 
 # meta-create-skill：建立新 SKILL
@@ -51,3 +63,15 @@ description: 建立新 SKILL 的 SOP——分類判斷、扁平命名慣例、SK
 - 不要省略 `CHANGELOG.md`，每個 SKILL 都必須有一份。
 - **不要用巢狀資料夾分類**（`<category>/<name>/`），一律用扁平結構 `<category>-<name>/`，分類靠檔名前綴辨識，需要時也可在 frontmatter 加 `category:` 欄位輔助標記（純 metadata，不影響掃描）。
 - 建立新 SKILL 後不要跳過驗證步驟就直接告訴使用者「完成了」——必須實際呼叫確認過才算數。
+
+## Completion
+
+This asset is outcome-driven. Route guidance is not defined here.
+
+1. Read `README.md` — understand the intended outcome.
+2. Check the personal LLM wiki for any prior caveat matching the current task.
+3. Use the capabilities listed in this SKILL to reach the outcome.
+4. Self-review against `README.md`'s goal-form bullets before declaring done.
+5. If a new error or caveat surfaces that future runs should avoid, record it via `/wiki-save` to the personal LLM wiki instead of an asset-local file.
+6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+7. Deliver only when the goal bullets are satisfied.

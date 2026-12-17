@@ -6,6 +6,18 @@ metadata:
   hermes:
     tags: [finance, google-sheets, pdf, automation, powershell]
     category: productivity
+version: v1.0.0
+---
+
+## Loading
+
+When this asset is loaded, before doing any work:
+
+1. Read `README.md` to confirm what "done" looks like.
+2. If the current task conflicts with README, stop and clarify with the user before proceeding.
+
+This block runs at load time — it is the self-check that binds every session to README before any action is taken.
+
 ---
 
 # creditcard-statement-sync
@@ -314,3 +326,15 @@ Windows 上一律用 **Bash 工具**呼叫（命中 auto-allow 規則），不�
 - OCR 備援依賴這台機器已安裝 Windows 內建的「繁體中文(台灣)」OCR 語言套件；換機器若沒有這個語言套件，`Invoke-OcrExtractPdf` 會丟出明確錯誤訊息，需要使用者到 Windows 設定補裝或改提供帳單截圖
 - 網銀讀取流程目前只驗證玉山（E.SUN）一家，其他銀行網銀介面未測試；不做網銀登入自動化（使用者必須自己登入）
 - **不做永久刪除**：已處理PDF的歸檔一律用搬移（`_processed\<月份>\`），不會真的刪除檔案，即使使用者明確要求刪除也一樣——這是Claude的操作規則明文禁止的類別，需要的話請使用者自己刪
+
+## Completion
+
+This asset is outcome-driven. Route guidance is not defined here.
+
+1. Read `README.md` — understand the intended outcome.
+2. Check the personal LLM wiki for any prior caveat matching the current task.
+3. Use the capabilities listed in this SKILL to reach the outcome.
+4. Self-review against `README.md`'s goal-form bullets before declaring done.
+5. If a new error or caveat surfaces that future runs should avoid, record it via `/wiki-save` to the personal LLM wiki instead of an asset-local file.
+6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+7. Deliver only when the goal bullets are satisfied.

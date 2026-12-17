@@ -1,6 +1,18 @@
 ---
 name: game-fix
 description: 修正／改良 Nikke／GF2／PokeCard／ankulua-gf 某個函式的標準流程（slash command `/game-fix <project> <症狀或函式>` 的內容所在）。改單一函式→快照→單跑蒐集→自己改到實跑成功→跑完關遊戲→清掉測試碼與測試截圖→寫回記錄。也收錄跨腳本通用的 SikuliX 維護方法論（bug pattern）與抓圖／執行驗證／樣板圖重抓 SOP。使用者要修／改良腳本函式、重抓樣板圖、驗證改動時載入。
+version: v1.0.0
+---
+
+## Loading
+
+When this asset is loaded, before doing any work:
+
+1. Read `README.md` to confirm what "done" looks like.
+2. If the current task conflicts with README, stop and clarify with the user before proceeding.
+
+This block runs at load time — it is the self-check that binds every session to README before any action is taken.
+
 ---
 
 # game-fix
@@ -69,3 +81,15 @@ ankulua-gf（Lua）：本檔裡 SikuliX 寫法的步驟與工具，照 `referenc
 - **留在本輪的 item 不得不動，除非有使用者明確裁示「本輪不用動」，該裁示效力只有一輪**（2026-11-21 使用者裁示）。
 - 單條連續失敗無法收斂（改過 3 輪仍失敗）→ **換一種解法**，不是換下一條 item，也不在同一條路上原地踏步、鑽牛角尖（2026-11-22 使用者裁示，原話見 the game-fix project `skill-the game-fix project skill-history/requirements-raw.md`）。
 - `ankulua-gf`、`game-scheduler` 也在 `--all` 範圍內（2026-11-09 使用者裁示）。
+
+## Completion
+
+This asset is outcome-driven. Route guidance is not defined here.
+
+1. Read `README.md` — understand the intended outcome.
+2. Check the personal LLM wiki for any prior caveat matching the current task.
+3. Use the capabilities listed in this SKILL to reach the outcome.
+4. Self-review against `README.md`'s goal-form bullets before declaring done.
+5. If a new error or caveat surfaces that future runs should avoid, record it via `/wiki-save` to the personal LLM wiki instead of an asset-local file.
+6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+7. Deliver only when the goal bullets are satisfied.

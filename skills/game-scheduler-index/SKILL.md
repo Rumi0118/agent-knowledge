@@ -2,12 +2,23 @@
 name: game-scheduler-index
 description: 修改 game-scheduler.ps1 前的入口索引——觸發規則表、關鍵路徑、改版流程、tray 選單說明。開始動 game-scheduler 前先讀這份。
 license: MIT
-version: v1.0.1
+version: v1.0.2
 metadata:
   hermes:
     tags: [game-scheduler, game-automation, index, schedule, nikke, gf2, ankulua, bahamut]
     category: dev
     related_skills: [game-sikulix-index, game-log-bridge]
+---
+
+## Loading
+
+When this asset is loaded, before doing any work:
+
+1. Read `README.md` to confirm what "done" looks like.
+2. If the current task conflicts with README, stop and clarify with the user before proceeding.
+
+This block runs at load time — it is the self-check that binds every session to README before any action is taken.
+
 ---
 
 # game-scheduler-index
@@ -96,3 +107,15 @@ powershell -ExecutionPolicy Bypass -File "<DROPBOX-ROOT>\Game\game-scheduler\dep
 
 - 這份 SKILL 是索引，不是 SOP——遇到具體部署問題，看 deploy.ps1 本體
 - 路徑全是家用機（<HOME-MACHINE>）專屬路徑，套用到其他機器需確認
+
+## Completion
+
+This asset is outcome-driven. Route guidance is not defined here.
+
+1. Read `README.md` — understand the intended outcome.
+2. Check the personal LLM wiki for any prior caveat matching the current task.
+3. Use the capabilities listed in this SKILL to reach the outcome.
+4. Self-review against `README.md`'s goal-form bullets before declaring done.
+5. If a new error or caveat surfaces that future runs should avoid, record it via `/wiki-save` to the personal LLM wiki instead of an asset-local file.
+6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
+7. Deliver only when the goal bullets are satisfied.

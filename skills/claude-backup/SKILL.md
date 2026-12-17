@@ -1,7 +1,7 @@
 ---
 name: claude-backup
 description: Backup mechanism for the workflow-backup repo on this home machine (<CLAUDECODE-ROOT>) — daily push/pull to GitHub and NAS dual remotes, initial setup, the NAS locking mechanism, the backup repo's folder classification convention, and the standard SKILL archival procedure. Use when adding/maintaining/rebuilding this machine's backup setup, when a day-to-day change needs push/pull, or when retiring/archiving an old SKILL.
-version: v1.2.1
+version: v1.2.2
 metadata:
   owner: <HOME-MACHINE>
   status: active
@@ -251,10 +251,10 @@ git history was chosen over GitHub Releases — no extra API or token needed, pu
 
 This asset is outcome-driven. Route guidance is not defined here.
 
-1. Completion criteria are NOT defined in this SKILL -- see `CONTRACT.md` at the repo root. This SKILL's former acceptance criteria are preserved verbatim in `skills/_registry/extracted-obligations.md`.
-2. Skim the KNOWLEDGE INDEX above; open `KNOWLEDGE.md` for any item that matches the current task.
-3. Use the capabilities listed in this SKILL (Chapter 1 GitHub, Chapter 2 NAS, Chapter 3 archival) to reach the outcome.
-4. Self-review against the plan's Contract outcomes before declaring done (see `CONTRACT.md`).
-5. If a new error or caveat surfaces that future runs should avoid, append it to `KNOWLEDGE.md` and update the INDEX above.
+1. Read `README.md` — understand the intended outcome.
+2. Check the personal LLM wiki for any prior caveat matching the current task.
+3. Use the capabilities listed in this SKILL to reach the outcome.
+4. Self-review against `README.md`'s goal-form bullets before declaring done.
+5. If a new error or caveat surfaces that future runs should avoid, record it via `/wiki-save` to the personal LLM wiki instead of an asset-local file.
 6. If the user's original text prompted this update, append it verbatim to `USER-PROMPT.md`.
-7. Deliver only when the plan's Contract outcomes are all GREEN (see `CONTRACT.md`). This SKILL does not define its own completion criteria.
+7. Deliver only when the goal bullets are satisfied.
