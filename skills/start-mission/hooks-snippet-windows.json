@@ -1,0 +1,25 @@
+{
+  "_comment": "start-mission v1.0.0 — 追加到 ~/.claude/settings.json 的 hooks.UserPromptSubmit 與 hooks.SessionStart 陣列，不要取代既有項目。本機既有的 hook（如 permission-lifecycle 的 hook-userpromptsubmit-analysis-check.ps1）保留原位，本檔只是新增第 N 筆。舊 work-mode hook 條目要移除。",
+  "SessionStart": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"<WORK-SCRIPT>\\start-mission\\hook-sessionstart-start-mission.ps1\""
+        }
+      ]
+    }
+  ],
+  "UserPromptSubmit": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"<WORK-SCRIPT>\\start-mission\\hook-userpromptsubmit-start-mission.ps1\""
+        }
+      ]
+    }
+  ]
+}
