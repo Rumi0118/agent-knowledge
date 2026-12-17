@@ -59,5 +59,4 @@ powershell -ExecutionPolicy Bypass -File "<WORK-SCRIPT>\creditcard-statement-syn
 
 ## 相關資產
 
-- `todo-google-tasks-sync`（OAuth token 樣板參考來源）
 - `meta-crystallize-workflow`（script-Claude 分工介面設計依據）

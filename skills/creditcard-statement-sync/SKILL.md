@@ -6,7 +6,6 @@ metadata:
   hermes:
     tags: [finance, google-sheets, pdf, automation, powershell]
     category: productivity
-    related_skills: [todo-google-tasks-sync]
 ---
 
 # creditcard-statement-sync
@@ -124,7 +123,7 @@ metadata:
 - 腳本本體：`<WORK-SCRIPT>\creditcard-statement-sync\creditcard-sync.ps1`
 - PDF 帳單資料夾：`<CREDITCARD-DIR>\`（使用者自行把每月各銀行 PDF 放入）
 - 密碼：Windows 本機 DPAPI 加密檔 `<WORK-SCRIPT>\creditcard-statement-sync\bank-passwords.enc.json`（銀行名稱 → 加密字串，不含明碼），由獨立腳本 `set-bank-password.ps1` 建立/更新（見下方「密碼設定」）
-- OAuth：`client_secret.json`/`token.json`（scope=`https://www.googleapis.com/auth/spreadsheets`），與 `todo-google-tasks-sync` 共用同一個 OAuth Client 但**獨立** token，互不影響
+- OAuth：`client_secret.json`/`token.json`（scope=`https://www.googleapis.com/auth/spreadsheets`）
 - 參考模式：`[[todo-google-tasks-sync]]`（OAuth token 樣板來源）
 - **Poppler 版本務必用 `v24.08.0-0`**（下載自 https://github.com/oschwartz10612/poppler-windows/releases/download/v24.08.0-0/Release-24.08.0-0.zip ，解壓縮 `Library\bin\` 底下全部檔案到 `bin\poppler\`）。**不要用最新版**：實測 `v26.02.0-0` 對這批真實信用卡帳單 PDF，只要密碼錯誤（甚至 `pdfinfo.exe` 連密碼都還沒驗證）就會直接 access violation 崩潰（exit code -1073741819），不會印出任何「Incorrect password」訊息；`v24.08.0-0` 則行為正常（exit code 1 + 清楚的錯誤訊息）。之後若要升級 Poppler 版本，先用同樣的「故意給錯密碼」測試法（見下方「已知地雷」）確認沒有回歸，再實際套用。解壓縮出來的 `pdffonts.exe`/`pdftoppm.exe` 也要跟 `pdftotext.exe` 放在同一個 `bin\poppler\` 資料夾（同一個 zip 就有，不用另外下載），OCR 備援會用到這兩支。
 - OCR 備援：Windows 內建「繁體中文(台灣)」OCR 語言套件（`Windows.Media.Ocr`），免安裝，見下方「OCR 自動備援」說明。
