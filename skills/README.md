@@ -11,9 +11,6 @@ description: 提供共同工作使用的通用 Skill（非 Framework 自管用�
 
 | 任務 | Skill |
 |---|---|
-| 待辦：新增／讀取／整理 TODO.md | `todo-management` |
-| 待辦：判斷 [Claude] / [提醒] 標籤 | `todo-claude-scope-tag` |
-| 待辦：TODO.md 與 Google Tasks 雙向同步 | `todo-google-tasks-sync` |
 | 修正／改良遊戲腳本某個函式 | `game-fix` |
 | 動遊戲自動化前先看系統架構與關鍵路徑 | `game-sikulix-index` |
 | 改或查 GF2.py 某功能 | `game-sikulix-gf2` |

@@ -2,7 +2,7 @@
 name: game-scheduler-index
 description: 修改 game-scheduler.ps1 前的入口索引——觸發規則表、關鍵路徑、改版流程、tray 選單說明。開始動 game-scheduler 前先讀這份。
 license: MIT
-version: v1.0.0
+version: v1.0.1
 metadata:
   hermes:
     tags: [game-scheduler, game-automation, index, schedule, nikke, gf2, ankulua, bahamut]

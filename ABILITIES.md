@@ -9,9 +9,6 @@
 | 能力 | 位置 | 實際應用面 |
 |---|---|---|
 | qa-execution-mode | `behaviors/qa-execution-mode/` | 以 QA 工程師視角塑形每則回覆，降低缺陷逃逸到 production 的機率 |
-| todo-management | `skills/todo-management/` | TODO.md 的新增、讀取、更新、刪除與整理，含分類標籤與暫存流程 |
-| todo-claude-scope-tag | `skills/todo-claude-scope-tag/` | 待辦項目的範圍標籤：[Claude] 可直接動手、[提醒] 是給使用者的現實提醒 |
-| todo-google-tasks-sync | `skills/todo-google-tasks-sync/` | TODO.md 與 Google Tasks 雙向同步，依標籤分流到不同清單 |
 | game-fix | `skills/game-fix/` | 修正／改良 Nikke／GF2／PokeCard／ankulua-gf 單一函式的標準流程與 SikuliX 維護方法論 |
 | game-sikulix-index | `skills/game-sikulix-index/` | 遊戲自動化任務的入口：系統架構、現行腳本、關鍵路徑與規則 |
 | game-sikulix-gf2 | `skills/game-sikulix-gf2/` | GF2.py 函式層級索引與專屬踩雷 |

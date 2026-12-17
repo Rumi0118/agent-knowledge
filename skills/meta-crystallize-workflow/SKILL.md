@@ -373,7 +373,7 @@ switch ($Action) {
 |------|-------------|---------|
 | SKILL / Subagent / Slash command 管理 | `work-script/scripts/skill-manager/` | 建/改/CHANGELOG/部署/刪除、內容規範檢查、staging 檔中介 |
 | memory MD 生命週期管理 | `work-script/scripts/memory-manager/` | new-memory/edit-memory/deploy/list、common+home 雙 scope |
-| TODO.md 存取流程 | ~~`work-script/scripts/todo-manager/`~~（2026-07-24 刪除） | 已改用 `todo-management` SKILL（`skills/todo-management/`），非固化 script 模式，不在本表範圍 |
+| TODO.md 存取流程 | ~~`work-script/scripts/todo-manager/`~~（2026-07-24 刪除） | 該功能已退役（2026-12-18），不在本表範圍 |
 | workflow-backup git commit-push | `work-script/scripts/workflow-backup-git/` | commit-push/status/push、post-commit judgment reminders、`.push-owner` NAS lock |
 
 **hooks/**（Claude Code harness 被動觸發，不需要 auto-allow）

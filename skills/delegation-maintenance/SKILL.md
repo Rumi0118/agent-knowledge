@@ -2,7 +2,7 @@
 name: delegation-maintenance
 description: "Use when adding, editing, merging, or retiring a delegation verb / MCP tool / subagent, or when bootstrapping delegation on a fresh machine. The implementation half of the pair: delegation-enhance decides what to change, this SKILL executes it."
 license: MIT
-version: v2.1.0
+version: v2.1.1
 metadata:
   hermes:
     tags: [delegation, methodology, verb-script, bootstrap, index-maintenance, templates]

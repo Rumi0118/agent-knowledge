@@ -1,7 +1,7 @@
 ---
 name: claude-backup
 description: Backup mechanism for the workflow-backup repo on this home machine (<CLAUDECODE-ROOT>) — daily push/pull to GitHub and NAS dual remotes, initial setup, the NAS locking mechanism, the backup repo's folder classification convention, and the standard SKILL archival procedure. Use when adding/maintaining/rebuilding this machine's backup setup, when a day-to-day change needs push/pull, or when retiring/archiving an old SKILL.
-version: v1.2.0
+version: v1.2.1
 metadata:
   owner: <HOME-MACHINE>
   status: active

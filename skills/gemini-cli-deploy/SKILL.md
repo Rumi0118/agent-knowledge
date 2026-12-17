@@ -1,7 +1,7 @@
 ---
 name: gemini-cli-deploy
 description: Deployment reference for @google/gemini-cli — workspace boundary mechanics, tool capabilities, quota limits, and WorkDir usage. Load when configuring, troubleshooting, or evaluating what the Gemini CLI can do on this machine.
-version: v1.0.0
+version: v1.0.1
 ---
 
 # gemini-cli-deploy

@@ -2,7 +2,7 @@
 name: game-sikulix-index
 description: Load first for ANY game automation task -- system architecture, active scripts, key paths, critical rules, and which functional SKILL to go to next. Use before analysing or editing Nikke.py / GF2.py / PokeCard.py / common.py / game-scheduler.ps1.
 license: MIT
-version: v1.3.5
+version: v1.3.6
 metadata:
   hermes:
     tags: [sikulix, game-automation, index, reference, nikke, gf2, gf, ankulua, nox, mumu]
