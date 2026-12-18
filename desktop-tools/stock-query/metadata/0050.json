@@ -1,0 +1,139 @@
+﻿{
+    "records":  {
+                    "2026-07-15":  {
+                                       "date":  "2026-07-15",
+                                       "open":  "105.30",
+                                       "high":  "106.45",
+                                       "low":  "104.65",
+                                       "close":  "106.30",
+                                       "change":  "+1.90",
+                                       "volume":  "110,911,495",
+                                       "sourceUrl":  "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json\u0026date=20260721\u0026stockNo=0050",
+                                       "fetchedAt":  "2026-07-21 14:38:45"
+                                   },
+                    "2026-07-03":  {
+                                       "date":  "2026-07-03",
+                                       "open":  "106.15",
+                                       "high":  "108.80",
+                                       "low":  "106.10",
+                                       "close":  "108.35",
+                                       "change":  "-0.45",
+                                       "volume":  "82,436,126",
+                                       "sourceUrl":  "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json\u0026date=20260721\u0026stockNo=0050",
+                                       "fetchedAt":  "2026-07-21 14:38:45"
+                                   },
+                    "2026-07-01":  {
+                                       "date":  "2026-07-01",
+                                       "open":  "109.80",
+                                       "high":  "109.95",
+                                       "low":  "108.60",
+                                       "close":  "109.35",
+                                       "change":  "+1.55",
+                                       "volume":  "76,131,395",
+                                       "sourceUrl":  "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json\u0026date=20260721\u0026stockNo=0050",
+                                       "fetchedAt":  "2026-07-21 14:38:45"
+                                   },
+                    "2026-07-16":  {
+                                       "date":  "2026-07-16",
+                                       "open":  "105.35",
+                                       "high":  "106.75",
+                                       "low":  "104.55",
+                                       "close":  "106.40",
+                                       "change":  "+0.10",
+                                       "volume":  "73,088,988",
+                                       "sourceUrl":  "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json\u0026date=20260721\u0026stockNo=0050",
+                                       "fetchedAt":  "2026-07-21 14:38:45"
+                                   },
+                    "2026-07-09":  {
+                                       "date":  "2026-07-09",
+                                       "open":  "106.35",
+                                       "high":  "107.00",
+                                       "low":  "105.45",
+                                       "close":  "105.80",
+                                       "change":  "-0.25",
+                                       "volume":  "56,650,627",
+                                       "sourceUrl":  "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json\u0026date=20260721\u0026stockNo=0050",
+                                       "fetchedAt":  "2026-07-21 14:38:45"
+                                   },
+                    "2026-07-13":  {
+                                       "date":  "2026-07-13",
+                                       "open":  "107.00",
+                                       "high":  "107.55",
+                                       "low":  "105.70",
+                                       "close":  "106.00",
+                                       "change":  "+0.20",
+                                       "volume":  "71,523,037",
+                                       "sourceUrl":  "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json\u0026date=20260721\u0026stockNo=0050",
+                                       "fetchedAt":  "2026-07-21 14:38:45"
+                                   },
+                    "2026-07-07":  {
+                                       "date":  "2026-07-07",
+                                       "open":  "108.55",
+                                       "high":  "109.05",
+                                       "low":  "105.85",
+                                       "close":  "106.20",
+                                       "change":  "-2.05",
+                                       "volume":  "124,629,074",
+                                       "sourceUrl":  "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json\u0026date=20260721\u0026stockNo=0050",
+                                       "fetchedAt":  "2026-07-21 14:38:45"
+                                   },
+                    "2026-07-08":  {
+                                       "date":  "2026-07-08",
+                                       "open":  "106.40",
+                                       "high":  "106.60",
+                                       "low":  "105.05",
+                                       "close":  "106.05",
+                                       "change":  "-0.15",
+                                       "volume":  "96,508,356",
+                                       "sourceUrl":  "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json\u0026date=20260721\u0026stockNo=0050",
+                                       "fetchedAt":  "2026-07-21 14:38:45"
+                                   },
+                    "2026-07-14":  {
+                                       "date":  "2026-07-14",
+                                       "open":  "105.50",
+                                       "high":  "105.50",
+                                       "low":  "102.25",
+                                       "close":  "104.40",
+                                       "change":  "-1.60",
+                                       "volume":  "259,927,533",
+                                       "sourceUrl":  "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json\u0026date=20260721\u0026stockNo=0050",
+                                       "fetchedAt":  "2026-07-21 14:38:45"
+                                   },
+                    "2026-07-17":  {
+                                       "date":  "2026-07-17",
+                                       "open":  "102.90",
+                                       "high":  "103.05",
+                                       "low":  "100.00",
+                                       "close":  "100.15",
+                                       "change":  "-6.25",
+                                       "volume":  "520,545,951",
+                                       "sourceUrl":  "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json\u0026date=20260721\u0026stockNo=0050",
+                                       "fetchedAt":  "2026-07-21 14:38:45"
+                                   },
+                    "2026-07-02":  {
+                                       "date":  "2026-07-02",
+                                       "open":  "107.20",
+                                       "high":  "108.95",
+                                       "low":  "106.90",
+                                       "close":  "108.80",
+                                       "change":  "-0.55",
+                                       "volume":  "73,421,155",
+                                       "sourceUrl":  "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json\u0026date=20260721\u0026stockNo=0050",
+                                       "fetchedAt":  "2026-07-21 14:38:45"
+                                   },
+                    "2026-07-06":  {
+                                       "date":  "2026-07-06",
+                                       "open":  "109.05",
+                                       "high":  "109.60",
+                                       "low":  "107.70",
+                                       "close":  "108.25",
+                                       "change":  "-0.10",
+                                       "volume":  "75,784,190",
+                                       "sourceUrl":  "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json\u0026date=20260721\u0026stockNo=0050",
+                                       "fetchedAt":  "2026-07-21 14:38:45"
+                                   }
+                },
+    "flags":  [
+
+              ]
+}

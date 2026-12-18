@@ -1,0 +1,57 @@
+﻿{
+    "records":  {
+                    "2026-07-13":  {
+                                       "date":  "2026-07-13",
+                                       "foreignNet":  "-32,000",
+                                       "foreignDealerNet":  "0",
+                                       "trustNet":  "0",
+                                       "dealerNet":  "-2,008",
+                                       "totalNet":  "-34,008",
+                                       "sourceUrl":  "https://www.twse.com.tw/rwd/zh/fund/T86",
+                                       "fetchedAt":  "2026-07-21 14:35:34"
+                                   },
+                    "2026-07-16":  {
+                                       "date":  "2026-07-16",
+                                       "foreignNet":  "-20,000",
+                                       "foreignDealerNet":  "0",
+                                       "trustNet":  "0",
+                                       "dealerNet":  "3,000",
+                                       "totalNet":  "-17,000",
+                                       "sourceUrl":  "https://www.twse.com.tw/rwd/zh/fund/T86",
+                                       "fetchedAt":  "2026-07-21 14:35:34"
+                                   },
+                    "2026-07-15":  {
+                                       "date":  "2026-07-15",
+                                       "foreignNet":  "29,000",
+                                       "foreignDealerNet":  "0",
+                                       "trustNet":  "0",
+                                       "dealerNet":  "-1,000",
+                                       "totalNet":  "28,000",
+                                       "sourceUrl":  "https://www.twse.com.tw/rwd/zh/fund/T86",
+                                       "fetchedAt":  "2026-07-21 14:35:34"
+                                   },
+                    "2026-07-17":  {
+                                       "date":  "2026-07-17",
+                                       "foreignNet":  "63,000",
+                                       "foreignDealerNet":  "0",
+                                       "trustNet":  "0",
+                                       "dealerNet":  "1,000",
+                                       "totalNet":  "64,000",
+                                       "sourceUrl":  "https://www.twse.com.tw/rwd/zh/fund/T86",
+                                       "fetchedAt":  "2026-07-21 14:35:34"
+                                   },
+                    "2026-07-14":  {
+                                       "date":  "2026-07-14",
+                                       "foreignNet":  "147,630",
+                                       "foreignDealerNet":  "0",
+                                       "trustNet":  "0",
+                                       "dealerNet":  "-1,000",
+                                       "totalNet":  "146,630",
+                                       "sourceUrl":  "https://www.twse.com.tw/rwd/zh/fund/T86",
+                                       "fetchedAt":  "2026-07-21 14:35:34"
+                                   }
+                },
+    "flags":  [
+
+              ]
+}

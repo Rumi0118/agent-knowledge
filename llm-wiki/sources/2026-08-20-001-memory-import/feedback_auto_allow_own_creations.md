@@ -1,0 +1,20 @@
+---
+name: feedback-auto-allow-own-creations
+description: "Proactively add permission allow-rules for paths Claude itself fully created, so the Allow-dialog doesn't keep prompting"
+metadata: 
+  node_type: memory
+  type: feedback
+  originSessionId: 9e1d4260-084f-4ae1-9985-8634ee4f1052
+---
+
+When Claude creates a new file, script, or folder structure entirely on its own (not pre-existing, not user-authored), proactively add a matching Edit/Write (and Bash/PowerShell if it'll be executed) permission rule to the relevant `settings.local.json` at creation time — don't wait for the user to hit the Allow-dialog repeatedly across follow-up edits to that same thing.
+
+**Why:** User clarified (2026-07-18) that "auto-allow for things you created" means the actual tool-permission Allow/Deny dialog, not the separate "propose a plan first" workflow gate ([[workflow_confirm_before_execute]] is unrelated and still applies as before).
+
+**How to apply:** After writing a new standalone artifact (e.g. a script/app in its own folder), add a scoped wildcard rule for that path (e.g. `Edit(<path>\**)`, `Write(<path>\**)`) to the project's `settings.local.json` right away, rather than treating each subsequent edit as a fresh permission event. Scope the rule tightly to the artifact's own folder — don't broaden to whole drives or user-authored directories. Same reload caveat as any settings.local.json change applies: an already-running session won't pick it up retroactively, only new sessions (or the user clicking Allow once more to let the current session catch up).
+
+**Known gap (2026-07-18):** `Bash(...)` and `PowerShell(...)` are separate permission namespaces — a `Bash(*work-script*)` rule does NOT cover the same command run via the PowerShell tool. When a created artifact will be exercised through both tools (e.g. a `.ps1` invoked via `Bash` for curl downloads, but also read/patched directly via the PowerShell tool for encoding/BOM fixes), add **both** `Bash(*<path>*)` and `PowerShell(*<path>*)` — don't assume one covers the other. Missed this once on `<WORK-SCRIPT>\stock-query\`: `Bash(*work-script*)` existed but no PowerShell equivalent, so a PowerShell-tool BOM-fix command still triggered a prompt.
+
+**Further gap, same day:** even after adding `PowerShell(*work-script*)`, a multi-line command (`try { ... } catch { }` wrapping a call that mentions the path) still prompted — the substring-wildcard match doesn't reliably catch every multi-line/wrapped command shape that merely *references* the path somewhere inside it. Rather than keep chasing pattern variants, the user asked to just blanket-allow the `PowerShell` tool at the project-settings level (`.claude/settings.local.json`, not global `~/.claude/settings.json`) for `<CLAUDECODE-ROOT>`. **Precedent to reuse:** for a project the user is actively iterating in with self-built scripts, prefer one project-scoped bare tool-name allow (`"PowerShell"`, mirroring the earlier bare `"WebSearch"` allow) over an ever-growing list of narrow patterns that don't reliably match — narrow patterns are worth trying first, but don't keep patching them indefinitely once they've failed twice for the same class of command.
+
+**Extended same day:** the same narrow-pattern friction recurred for the **Bash** tool too (swagger.json searches, script test/verify commands) even with `Bash(*work-script*)` already in place — same root cause, different tool. User explicitly asked, multiple times, to stop patching individual patterns and just blanket-allow `Bash` too at the project-settings level, mirroring the `PowerShell` precedent. **Updated precedent:** when a project is in this kind of active, self-authored-tooling iteration mode, add bare `"Bash"` and `"PowerShell"` project-scoped allows together up front (both, not one at a time) rather than waiting for the second tool to independently hit the same wall — the two tools are checked as separate permission namespaces so covering one never implies the other. Requires a Claude Desktop restart to take effect for the current session either time (settings.local.json changes aren't picked up retroactively).

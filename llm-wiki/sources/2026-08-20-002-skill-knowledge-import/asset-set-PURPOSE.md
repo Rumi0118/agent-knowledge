@@ -1,0 +1,28 @@
+# Purpose
+
+- 定義每一份 asset 由哪幾個檔案組成、各自回答什麼問題
+- 明確劃分「使用者主管的檔案」（PURPOSE / USER-PROMPT / CONTENT / STATE）與「AI 自主的檔案」（SKILL / KNOWLEDGE），降低互相干擾
+- 讓 asset 表現不如預期時，有清楚的維護判斷順序（先 PURPOSE → 再 KNOWLEDGE → 最後 SKILL）
+- 取代舊 asset-spec 那種「規則清單 + 流程步驟」的 workflow-driven 思路
+- 提供 agent 累積踩坑經驗的位置（KNOWLEDGE.md），避免同一個錯誤在不同 asset 反覆發生
+- 使用者原文有完整、可追溯的歷史錨點：USER-PROMPT.md 為 append-only 純 append 區，既有內容不修改、不刪減、不改寫措辭；空檔案可接受
+- 每份 asset 都具備 USER-PROMPT.md，無論該 asset 目前是否有使用者原文
+- Asset 的檔案內容與其類別（class）對應到正確的 canonical location
+- Asset 的改動未在 stale baseline 上覆寫：每次改動前的最新遠端版本已納入 diff
+- Asset 的每次改動已同步備份到遠端指定位置，且已在本地執行位置就位
+- PURPOSE.md 只描述目的、不夾帶操作步驟或方法，以使用者語言撰寫，且為一份 flat 的目的性條目清單（無次段落結構）
+- PURPOSE.md 的條目隨新舊使用者原文重新整理成目的性語句
+- USER-PROMPT.md 只累積使用者原文與相關歷史存檔，不做內部分類、不加子段落結構
+- Functional kind asset 具備 PURPOSE + USER-PROMPT + SKILL + KNOWLEDGE 四份必要檔
+- Knowledge kind asset 具備 PURPOSE + USER-PROMPT + KNOWLEDGE + CONTENT 四份必要檔
+- Project kind asset 具備 PURPOSE + USER-PROMPT + KNOWLEDGE + STATE 四份必要檔（SKILL 選用）
+- PURPOSE.md 的 frontmatter（若有）`kind` 欄位值為 `functional` / `knowledge` / `project` 之一；無 frontmatter 視為 functional
+- SKILL.md 為英文，frontmatter 帶 `version` 欄位，版本號隨每次更新升版
+- SKILL.md 開頭具備 `## Loading` 段，要求動手前先讀 PURPOSE.md 做自我檢查
+- SKILL.md 未夾帶具體路徑或硬編外部 asset 名稱；引用外部標的以抽象方式表示（`[[slug]]` 或 `<placeholder>`）
+- SKILL.md 含 `## KNOWLEDGE INDEX` 段（可空、條目以英文撰寫），以 `## Completion` 段落結尾
+- 功能型 skill 的 SKILL.md 未夾帶對外的流程步驟或路線指引；流程屬於 slash command / hook / 專屬流程型 asset
+- KNOWLEDGE.md 存在，即使無條目
+- 附掛資源目錄名為單數：`script/` / `hooks/` / `tests/`
+- 附掛的 `.ps1` / `.sh` / `.py` 檔內容為英文（識別符、字串、註解都不含 CJK）
+- Target 資產類別若有 agent-facing runnable（command 的 `<name>.md`、plugin / cowork-skill / desktop-tool 執行體等）：runnable 未原文抄錄本 asset-set SKILL 已定義的規則，只放自身特有的路線／輸出內容，以英文撰寫；規則呼叫走 delegation（「依已載入的 asset-set 執行 X」）避免升版 drift

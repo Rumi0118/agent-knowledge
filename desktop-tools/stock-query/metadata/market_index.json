@@ -1,0 +1,167 @@
+﻿{
+    "records":  {
+                    "2026-07-15":  {
+                                       "date":  "2026-07-15",
+                                       "taiex":  "45631.59",
+                                       "change":  "893.64",
+                                       "volume":  "10421924556",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-07-21 14:46:42"
+                                   },
+                    "2026-07-03":  {
+                                       "date":  "2026-07-03",
+                                       "taiex":  "46780.62",
+                                       "change":  "36.46",
+                                       "volume":  "12189040098",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-07-21 14:46:42"
+                                   },
+                    "2026-08-06":  {
+                                       "date":  "2026-08-06",
+                                       "taiex":  "44396.70",
+                                       "change":  "-214.90",
+                                       "volume":  "10650583944",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-08-12 23:50:23"
+                                   },
+                    "2026-07-01":  {
+                                       "date":  "2026-07-01",
+                                       "taiex":  "47018.99",
+                                       "change":  "893.08",
+                                       "volume":  "14683404939",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-07-21 14:46:42"
+                                   },
+                    "2026-08-10":  {
+                                       "date":  "2026-08-10",
+                                       "taiex":  "44928.76",
+                                       "change":  "702.85",
+                                       "volume":  "10238975923",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-08-12 23:50:23"
+                                   },
+                    "2026-07-16":  {
+                                       "date":  "2026-07-16",
+                                       "taiex":  "45624.98",
+                                       "change":  "-6.61",
+                                       "volume":  "10374680186",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-07-21 14:46:42"
+                                   },
+                    "2026-08-11":  {
+                                       "date":  "2026-08-11",
+                                       "taiex":  "45120.72",
+                                       "change":  "191.96",
+                                       "volume":  "9740372114",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-08-12 23:50:23"
+                                   },
+                    "2026-08-05":  {
+                                       "date":  "2026-08-05",
+                                       "taiex":  "44611.60",
+                                       "change":  "1250.94",
+                                       "volume":  "13207451811",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-08-12 23:50:23"
+                                   },
+                    "2026-08-04":  {
+                                       "date":  "2026-08-04",
+                                       "taiex":  "43360.66",
+                                       "change":  "-25.75",
+                                       "volume":  "11340636777",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-08-12 23:50:23"
+                                   },
+                    "2026-07-09":  {
+                                       "date":  "2026-07-09",
+                                       "taiex":  "45354.61",
+                                       "change":  "-379.80",
+                                       "volume":  "10483502597",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-07-21 14:46:42"
+                                   },
+                    "2026-07-13":  {
+                                       "date":  "2026-07-13",
+                                       "taiex":  "45380.52",
+                                       "change":  "25.91",
+                                       "volume":  "11168410368",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-07-21 14:46:42"
+                                   },
+                    "2026-08-07":  {
+                                       "date":  "2026-08-07",
+                                       "taiex":  "44225.91",
+                                       "change":  "-170.79",
+                                       "volume":  "9376069669",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-08-12 23:50:23"
+                                   },
+                    "2026-08-03":  {
+                                       "date":  "2026-08-03",
+                                       "taiex":  "43386.41",
+                                       "change":  "266.66",
+                                       "volume":  "11427047935",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-08-12 23:50:23"
+                                   },
+                    "2026-07-07":  {
+                                       "date":  "2026-07-07",
+                                       "taiex":  "45479.11",
+                                       "change":  "-1077.28",
+                                       "volume":  "15447467314",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-07-21 14:46:42"
+                                   },
+                    "2026-07-08":  {
+                                       "date":  "2026-07-08",
+                                       "taiex":  "45734.41",
+                                       "change":  "255.30",
+                                       "volume":  "11331191739",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-07-21 14:46:42"
+                                   },
+                    "2026-07-20":  {
+                                       "date":  "2026-07-20",
+                                       "taiex":  "42449.70",
+                                       "change":  "-221.57",
+                                       "volume":  "12566601514",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-07-21 14:46:42"
+                                   },
+                    "2026-07-17":  {
+                                       "date":  "2026-07-17",
+                                       "taiex":  "42671.27",
+                                       "change":  "-2953.71",
+                                       "volume":  "18244071063",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-07-21 14:46:42"
+                                   },
+                    "2026-07-02":  {
+                                       "date":  "2026-07-02",
+                                       "taiex":  "46744.16",
+                                       "change":  "-274.83",
+                                       "volume":  "11740053658",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-07-21 14:46:42"
+                                   },
+                    "2026-07-14":  {
+                                       "date":  "2026-07-14",
+                                       "taiex":  "44737.95",
+                                       "change":  "-642.57",
+                                       "volume":  "15548656718",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-07-21 14:46:42"
+                                   },
+                    "2026-07-06":  {
+                                       "date":  "2026-07-06",
+                                       "taiex":  "46556.39",
+                                       "change":  "-224.23",
+                                       "volume":  "12910602003",
+                                       "sourceUrl":  "https://openapi.twse.com.tw/v1/exchangeReport/FMTQIK",
+                                       "fetchedAt":  "2026-07-21 14:46:42"
+                                   }
+                },
+    "flags":  [
+
+              ]
+}

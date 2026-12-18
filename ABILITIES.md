@@ -29,3 +29,5 @@
 | grilling | `skills/grilling/` | 持續追問使用者，壓力測試計畫、決策或想法 |
 | grill-me | `skills/grill-me/` | 精簡版訪談，磨利計畫或設計 |
 | tdd | `skills/tdd/` | 測試先行開發：red-green-refactor 與整合測試 |
+| llm-wiki | `llm-wiki/` | 個人 LLM wiki 的本體：`SCHEMA.md` 規則、`inbox/` 待整合筆記、`sources/` 原始來源、`wiki/` 整合後頁面；由 wiki-save／wiki-ingest／wiki-lint 維護 |
+| desktop-tools | `desktop-tools/` | 桌面端輔助工具：`stock-query/`（台股查詢腳本、SKILL 與查詢暫存資料） |
