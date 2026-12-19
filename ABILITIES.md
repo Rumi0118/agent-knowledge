@@ -31,3 +31,5 @@
 | tdd | `skills/tdd/` | 測試先行開發：red-green-refactor 與整合測試 |
 | llm-wiki | `llm-wiki/` | 個人 LLM wiki 的本體：`SCHEMA.md` 規則、`inbox/` 待整合筆記、`sources/` 原始來源、`wiki/` 整合後頁面；由 wiki-save／wiki-ingest／wiki-lint 維護 |
 | desktop-tools | `desktop-tools/` | 桌面端輔助工具：`stock-query/`（台股查詢腳本、SKILL 與查詢暫存資料） |
+| framework-install-v4 | `skills/framework-install-v4/` | `/framework-install-v4`：從 NAS claude-skills 找較新的 agent-framework、agent-space-rumi 壓縮檔，併入本機 clone 後接 `/framework-install`、`/space-install` |
+| framework-feedback-v4 | `skills/framework-feedback-v4/` | `/framework-feedback-v4`：把 agent-framework／agent-space-rumi 的安裝或使用問題寫成單檔 MD 放到 NAS feedback 資料夾，附 asset 辨識與前因後果 |
