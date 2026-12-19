@@ -8,3 +8,8 @@
 叫做  framework-feedback-v4
 
 兩個都要用 /asset-set 來建立
+
+## 2026-12-19
+
+"/space-install" 要併到 "/framework-install-v4 " 裡面
+git 相關的問題用 /git-fix 解決

@@ -1,6 +1,6 @@
 ---
 description: Find newer agent-framework and agent-space-rumi archives in the NAS claude-skills folder, merge them into the local clones, then run /framework-install and /space-install
-argument-hint: (no arguments; stops and reports when a local clone is newer, diverged or dirty)
+argument-hint: (no arguments; local-newer is reported, diverged or dirty goes through /git-fix)
 ---
 
 Follow the `[[framework-install-v4]]` skill. This command only gives the order; methods live in the skill.
@@ -23,11 +23,11 @@ For each repo read the staged and local heads and classify them per the skill.
 
 ## 4. Merge
 
-For each repo classified as "archive is newer", fast-forward the local clone. For every other class, write the report row and skip the repo.
+For each repo classified as "archive is newer", fast-forward the local clone. For local-newer or up-to-date, write the report row and skip the merge. For diverged or dirty, run `/git-fix` for that repo, then classify again.
 
 ## 5. Install
 
-If agent-framework was merged, run `/framework-install`. If agent-space-rumi was merged, run `/space-install`. If neither was merged, say so and stop here.
+Always run `/framework-install`, then `/space-install`, whether or not a merge happened (both deploy from the local clone when the upstream is unreachable).
 
 ## 6. Report
 

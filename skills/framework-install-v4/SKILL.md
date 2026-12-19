@@ -1,7 +1,7 @@
 ---
 name: framework-install-v4
 description: Find newer agent-framework and agent-space-rumi archives in the NAS claude-skills folder, merge them into the local clones, then install through the framework-install and space-install commands. Load when running /framework-install-v4.
-version: v1.0.0
+version: v1.1.0
 ---
 
 # framework-install-v4
@@ -44,13 +44,13 @@ With the staged HEAD as S and the local HEAD as L:
 | S equals L | up to date | skip this repo |
 | L is an ancestor of S | archive is newer | fast-forward the local clone from the staged clone |
 | S is an ancestor of L | local is newer | report, do not touch |
-| neither | diverged | report both heads, do not touch |
+| neither | diverged | resolve with `[[git-fix]]` (clean merge when the two sides touch different files; otherwise its backup-then-align route), then re-classify |
 
-Use `git merge-base --is-ancestor` after fetching the staged clone into the local clone as a temporary remote-less fetch (`git fetch <staged path> HEAD`). Fast-forward with `git merge --ff-only FETCH_HEAD`. A local clone with uncommitted changes is not fast-forwarded: report it and stop for that repo.
+Use `git merge-base --is-ancestor` after fetching the staged clone into the local clone as a temporary remote-less fetch (`git fetch <staged path> HEAD`). Fast-forward with `git merge --ff-only FETCH_HEAD`. A local clone with uncommitted changes is not fast-forwarded: hand it to `[[git-fix]]` (backup-then-align), then fast-forward.
 
 ### Handing over to the install commands
 
-After the merge, `/framework-install` handles the agent-framework clone and `/space-install` the agent-space-rumi clone. When the upstream is unreachable both commands deploy from the local clone, which is the intended mode here. Report their result lines unchanged.
+Both installs always run, whether or not a merge happened: `/framework-install` handles the agent-framework clone and `/space-install` the agent-space-rumi clone. `/space-install` is part of this command, not a separate step the user runs. When the upstream is unreachable both commands deploy from the local clone, which is the intended mode here. Report their result lines unchanged.
 
 ### Report
 
