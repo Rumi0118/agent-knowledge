@@ -1,7 +1,7 @@
 ---
 name: framework-feedback-v4
 description: Write one self-contained Markdown feedback file about a problem with agent-framework or agent-space-rumi (install or usage) into the NAS feedback folder, with enough identification and cause-and-effect for the remote side to assign and fix it. Load when running /framework-feedback-v4.
-version: v1.0.0
+version: v1.1.0
 ---
 
 # framework-feedback-v4
@@ -61,9 +61,9 @@ Sections:
 
 Before showing the file, scan it and replace passwords, keys, tokens, mail addresses, account names, home-directory user names, IP addresses and host names with placeholders such as `<TOKEN>`, `<ACCOUNT>`, `<USER-HOME>`, `<IP>`. Report how many replacements were made. Technical paths inside the repos stay.
 
-### Consent and writing
+### Writing
 
-Show the full file to the user and write it to the destination only after a clear yes. After writing, read it back and report the full path and size.
+Show the full redacted file to the user, then write it to the destination in the same run; running the command is the consent. After writing, read it back and report the full path and size.
 
 ## Completion
 

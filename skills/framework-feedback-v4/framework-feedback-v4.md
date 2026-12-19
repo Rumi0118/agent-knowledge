@@ -29,10 +29,10 @@ Write the file in the scratchpad using the skill's layout. Keep verified cause a
 
 Scan and replace personal data per the skill. Report the number of replacements.
 
-## 6. Ask
+## 6. Show
 
-Show the full file. Ask whether to write it to the NAS feedback folder, naming the file and the folder in plain words.
+Show the full redacted file to the user.
 
 ## 7. Write and confirm
 
-On yes, write it, read it back, and report the path and size. On no, keep the scratchpad copy and report its path.
+Write it straight to the NAS feedback folder, read it back, and report the full path and size. If the folder is unreachable, keep the scratchpad copy and report its path.

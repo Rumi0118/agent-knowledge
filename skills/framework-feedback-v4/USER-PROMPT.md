@@ -8,3 +8,7 @@
 叫做  framework-feedback-v4
 
 兩個都要用 /asset-set 來建立
+
+## 2026-12-19
+
+把寫進去這個步驟加到 /framework-feedback-v4 的步驟裡面去（選：拿掉詢問，直接寫入）
